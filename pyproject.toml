@@ -1,0 +1,21 @@
+[project]
+name = "api-automation-stripe"
+version = "0.1.0"
+description = "Pytest + Requests automation suite for Stripe API test-mode scenarios"
+requires-python = ">=3.11"
+dependencies = [
+    "pytest>=8.0.0",
+    "requests>=2.32.0",
+    "python-dotenv>=1.0.0",
+    "jsonschema>=4.23.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -v"
+markers = [
+    "positive: tests that require a valid Stripe test-mode API key",
+    "negative: tests that validate API error handling",
+    "schema: tests that validate JSON response schemas",
+    "performance: tests that assert API response time thresholds",
+]
